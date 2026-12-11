@@ -249,7 +249,7 @@ ax.text(1500, LY + 28, "Muñeco = persona que usa el sistema.     Óvalo = algo 
 leg_line(LY + 75, "solid", "Línea continua: la persona participa en ese caso de uso.")
 leg_line(LY + 118, "dash", "«include»: para hacer esto, SIEMPRE hay que hacer también lo otro (ej.: Comprar siempre pide Iniciar sesión).")
 leg_line(LY + 161, "dash", "«extend»: lo otro es opcional y solo se agrega cuando hace falta (ej.: Despacho a domicilio se agrega a Comprar).")
-ax.text(1150, LY + 197, "Ver catálogo es público: no pide iniciar sesión.      CU-nn = código del caso de uso, el mismo de la columna «CU del diagrama» del Excel.", fontsize=12.5, va="center", ha="center", style="italic")
+ax.text(1150, LY + 197, "Ver catálogo es público: no pide iniciar sesión.      CU-nn = código del caso de uso, el mismo que lleva cada pantalla del prototipo.", fontsize=12.5, va="center", ha="center", style="italic")
 
 fig.savefig(OUT, dpi=110, facecolor="white")
 print("ok")
