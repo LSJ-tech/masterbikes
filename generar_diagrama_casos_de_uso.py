@@ -4,14 +4,14 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Ellipse, Rectangle, FancyBboxPatch, Circle
 
-W, H = 2400, 2000
+W, H = 2400, 1750
 OUT = "C:/Python/masterbikes/diagrama_casos_de_uso.png"
 
 COL = {
-    "cli": ("#D6E9FB", "#F2F8FE", "#2B6CB0"),
-    "ven": ("#D9F2D9", "#F3FBF3", "#2F855A"),
-    "tec": ("#FFE5C2", "#FFF8EE", "#C05621"),
-    "com": ("#E8E8E8", "#F7F7F7", "#555555"),
+    "cli": ("#FFFFFF", "#FFFFFF", "#000000"),
+    "ven": ("#FFFFFF", "#FFFFFF", "#000000"),
+    "tec": ("#FFFFFF", "#FFFFFF", "#000000"),
+    "com": ("#FFFFFF", "#FFFFFF", "#000000"),
 }
 
 fig = plt.figure(figsize=(W / 100, H / 100), dpi=100)
@@ -38,7 +38,7 @@ CODE = {
 
 def uc(key, text, x, y, kind, w=EW, h=EH):
     items[key] = dict(x=x, y=y, w=w, h=h, kind=kind)
-    ax.add_patch(Ellipse((x, y), w, h, fc=COL[kind][0], ec="#444444", lw=1.4, zorder=3))
+    ax.add_patch(Ellipse((x, y), w, h, fc=COL[kind][0], ec="#000000", lw=1.4, zorder=3))
     ax.text(x, y, text, ha="center", va="center", fontsize=12.5, zorder=4, linespacing=1.15)
     # etiqueta con el codigo, sobre el borde superior izquierdo del ovalo
     bx, by = x - 0.707 * w / 2 + 8, y - 0.707 * h / 2 + 5
@@ -69,7 +69,7 @@ def actor_assoc(actor, key):
     ax.plot([ax_, tipx], [ay_, b["y"]], color="#333333", lw=1.4, zorder=2)
 
 
-def rel(src, dst, label, side="mid", lab_off=(0, 0), color="#444444", via=None, lab_seg=None, lab_f=0.5):
+def rel(src, dst, label, side="mid", lab_off=(0, 0), color="#000000", via=None, lab_seg=None, lab_f=0.5):
     s, d = items[src], items[dst]
     pts = [(s["x"], s["y"])]
     if via:
@@ -97,9 +97,9 @@ def rel(src, dst, label, side="mid", lab_off=(0, 0), color="#444444", via=None, 
     ly = sa[1] + (sb[1] - sa[1]) * f + lab_off[1]
     vertical = abs(sb[0] - sa[0]) < 6
     if vertical:
-        ax.text(lx + 8, ly, label, fontsize=10, color="#333333", style="italic", ha="left", va="center", zorder=5)
+        ax.text(lx + 8, ly, label, fontsize=10, color="#000000", style="italic", ha="left", va="center", zorder=5)
     else:
-        ax.text(lx, ly, label, fontsize=10, color="#333333", style="italic", ha="center", va="center", zorder=5,
+        ax.text(lx, ly, label, fontsize=10, color="#000000", style="italic", ha="center", va="center", zorder=5,
                 bbox=dict(fc="white", ec="none", pad=1.2, alpha=0.92))
 
 
@@ -124,7 +124,7 @@ def group(x0, y0, x1, y1, title, kind):
 ax.text(W / 2, 42, "Diagrama de casos de uso - Sistema MasterBikes", ha="center", va="center",
         fontsize=24, fontweight="bold")
 ax.add_patch(Rectangle((215, 85), 2070 - 215, 1700 - 85, fc="none", ec="#777777", lw=2.2, zorder=0))
-ax.text(235, 112, "Sistema MasterBikes", ha="left", va="center", fontsize=16, fontweight="bold", color="#555555")
+ax.text(235, 112, "Sistema MasterBikes", ha="left", va="center", fontsize=16, fontweight="bold", color="#000000")
 
 # ---------------- Columna Cliente ----------------
 XA = 470
@@ -232,24 +232,6 @@ for pt in (ven_pt, tec_pt):
     ax.plot([x0, 2335, 2335], [y0, y0, 72], color="#333333", lw=1.4, zorder=2) if pt is tec_pt else ax.plot([x0, 2335], [y0, y0], color="#333333", lw=1.4, zorder=2)
 ax.plot([2335, LX, LX, tipx], [72, 72, login["y"], login["y"]], color="#333333", lw=1.4, zorder=2)
 
-
-# ---------------- Leyenda ----------------
-LY = 1745
-ax.add_patch(FancyBboxPatch((235, LY), 1835, 215, boxstyle="round,pad=0,rounding_size=10", fc="#FFFFFF", ec="#777777", lw=1.6))
-ax.text(255, LY + 28, "Cómo leer este diagrama", fontsize=15, fontweight="bold", va="center")
-def leg_line(y, kind, text):
-    x0, x1 = 265, 360
-    if kind == "solid":
-        ax.plot([x0, x1], [y, y], color="#333333", lw=1.5)
-    else:
-        ax.plot([x0, x1], [y, y], color="#444444", lw=1.3, ls=(0, (5, 3)))
-        ax.annotate("", xy=(x1, y), xytext=(x1 - 12, y), arrowprops=dict(arrowstyle="->", color="#444444", lw=1.3, mutation_scale=16))
-    ax.text(385, y, text, fontsize=12.5, va="center")
-ax.text(1500, LY + 28, "Muñeco = persona que usa el sistema.     Óvalo = algo que esa persona puede hacer.", fontsize=12.5, va="center", ha="center")
-leg_line(LY + 75, "solid", "Línea continua: la persona participa en ese caso de uso.")
-leg_line(LY + 118, "dash", "«include»: para hacer esto, SIEMPRE hay que hacer también lo otro (ej.: Comprar siempre pide Iniciar sesión).")
-leg_line(LY + 161, "dash", "«extend»: lo otro es opcional y solo se agrega cuando hace falta (ej.: Despacho a domicilio se agrega a Comprar).")
-ax.text(1150, LY + 197, "Ver catálogo es público: no pide iniciar sesión.      CU-nn = código del caso de uso, el mismo que lleva cada pantalla del prototipo.", fontsize=12.5, va="center", ha="center", style="italic")
 
 fig.savefig(OUT, dpi=110, facecolor="white")
 print("ok")
